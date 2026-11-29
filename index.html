@@ -66,6 +66,7 @@
       <span class="chip">最近更新：<b id="m-lastRun">–</b></span>
       <span class="chip">方案数：<b id="m-count">–</b></span>
       <span class="chip">来源：<b>Adam Holter (Ironwood AI)</b></span>
+      <span class="chip" style="display:none">读数容差：<b id="m-tolerance">–</b></span>
       <span class="chip"><a href="https://github.com/hellostronger/coding-plan-compare" style="color:inherit">GitHub 仓库 ↗</a></span>
     </div>
   </header>
@@ -142,6 +143,10 @@ async function main() {
   document.getElementById("m-dataDate").textContent = data.dataDate || meta.dataDate || "–";
   document.getElementById("m-lastRun").textContent = (meta.lastRun || "").replace("T", " ").slice(0, 16) || data.dataDate || "–";
   document.getElementById("m-count").textContent = plans.length;
+  if (data.readingTolerance) {
+    const t = document.getElementById("m-tolerance");
+    if (t) { t.textContent = data.readingTolerance; t.parentElement.style.display = ""; }
+  }
 
   // ---------- SVG ----------
   const NS = "http://www.w3.org/2000/svg";

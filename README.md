@@ -16,10 +16,21 @@ AI Coding 订阅性价比天梯图：横轴月费，纵轴「每 1 美元订阅�
 GitHub Actions 每天北京时间 08:30（UTC 00:30）自动运行 [daily-update.yml](.github/workflows/daily-update.yml)：
 
 1. `scripts/update.mjs` 合并 `data/pending.json`（若存在）→ 归档到 `data/pending-applied/`；
-2. 刷新 `data/meta.json`（lastRun / dataDate）；
-3. 有变更自动 commit，并重新部署 GitHub Pages。
+2. `scripts/monitor.mjs` 抓取 `data/sources.json` 里各家官方定价页，与 `data/page-hashes.json` 对比；
+3. 页面内容有变化 → 生成 `data/PRICE_ALERT.md` 并**自动开 issue**，提醒人工核对；
+4. 刷新 `data/meta.json`，有变更自动 commit 并重新部署 Pages。
 
-**日常更新数据的方式**：直接在 GitHub 网页上编辑/新建 `data/pending.json`（格式见下），等当天定时任务跑，或到 Actions 页手动点 "Run workflow" 立即生效。
+### 价格监控的边界（重要）
+
+监控抓的是**页面内容哈希**，不是结构化价格。所以：
+
+- 网页改版、改文案、加活动 banner 都会触发报警 → **误报正常，宁多勿漏**；
+- 抓不到或需要登录的页面（如腾讯云控制台价目）会记录到失败列表，不参与对比；
+- 真正的倍数仍来自人工核对 Adam Holter 的图与新价格，脚本只负责「提醒你去看」。
+
+### 更新数据
+
+在 GitHub 网页直接编辑/新建 `data/pending.json`，等定时任务跑或手动点 "Run workflow"：
 
 ```json
 {
@@ -33,6 +44,11 @@ GitHub Actions 每天北京时间 08:30（UTC 00:30）自动运行 [daily-update
 
 - `id` 对应 `data/plans.json` 里的方案 id（存在则改，不存在则新增）；
 - 支持字段：`plan` / `price` / `multiple` / `zone` / `note` / `dataDate`。
+
+### 数据可信度说明
+
+- 倍数为**目测读图估算**，1× 附近的点误差约 ±0.1×，因此不做「0.9× vs 1.0×」这种精度区分；
+- 标注「档位名推断」的条目（Tencent / Xiaomi / ChatGPT Pro 部分档）名称按图中点位推断，未必与官方命名一致。
 
 ## 本地预览
 

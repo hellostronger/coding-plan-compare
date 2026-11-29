@@ -1,0 +1,13 @@
+[
+  { "id": "anthropic", "name": "Anthropic", "url": "https://www.anthropic.com/pricing" },
+  { "id": "openai", "name": "OpenAI ChatGPT", "url": "https://chatgpt.com/pricing" },
+  { "id": "google", "name": "Google AI plans", "url": "https://one.google.com/about/ai-plans" },
+  { "id": "kimi", "name": "Kimi / Moonshot API", "url": "https://platform.moonshot.cn/docs/pricing/chat" },
+  { "id": "zai", "name": "Z.ai", "url": "https://z.ai/model-api" },
+  { "id": "mistral", "name": "Mistral", "url": "https://mistral.ai/pricing" },
+  { "id": "opencode", "name": "OpenCode", "url": "https://opencode.ai/pricing" },
+  { "id": "ollama", "name": "Ollama", "url": "https://ollama.com/pricing" },
+  { "id": "devin", "name": "Devin (Cognition)", "url": "https://cognition.ai/pricing" },
+  { "id": "x", "name": "xAI / Grok", "url": "https://x.ai/grok" },
+  { "id": "tencent", "name": "腾讯混元 API", "url": "https://cloud.tencent.com/product/hunyuan" }
+]

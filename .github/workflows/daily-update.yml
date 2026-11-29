@@ -12,6 +12,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: pages
@@ -26,14 +27,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - name: 合并增量数据并刷新 meta
         run: node scripts/update.mjs
-      - name: 有变更则提交
+
+      - name: 抓取官方定价页并对比
+        env:
+          # 可选：配置后启用 LLM 结构化抽取（与 github-trending-weekly 同一套 secrets）
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: node scripts/monitor.mjs
+
+      - name: 定价页有变动则开 issue 提醒人工核对
+        if: hashFiles('data/PRICE_ALERT.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          gh issue create --title "⚠️ 官方定价页变动待核对 $DATE" --body-file data/PRICE_ALERT.md || true
+
+      - name: 提交数据变更
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "chore: daily data update [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "chore: daily data update [skip ci]" && git pull --rebase -q origin main && git push)
 
   deploy:
     needs: [update]
@@ -44,6 +63,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

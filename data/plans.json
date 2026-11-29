@@ -380,9 +380,9 @@
       "vendor": "tencent",
       "plan": "Tencent 入门档",
       "price": 5,
-      "multiple": 0.9,
+      "multiple": 1,
       "zone": "floor",
-      "note": "订阅价 ≈ API 价，无折扣（档位名依价格推断）",
+      "note": "图中紧贴 1× 线（略低于线属估算误差），订阅 ≈ API 直付（档位名依价格推断）",
       "inferredTier": true
     },
     {
@@ -405,5 +405,6 @@
       "note": "订阅价 ≈ API 价（档位名依价格推断）",
       "inferredTier": true
     }
-  ]
+  ],
+  "readingTolerance": "1× 附近的点读数误差 ±0.1×，不做更细的区分"
 }
