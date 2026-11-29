@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-29T12:22:57.409Z",
+  "mode": "regex",
+  "ok": [
+    "anthropic(regex:33)",
+    "opencode(regex:14)",
+    "ollama(regex:60)"
+  ],
+  "failed": [
+    "openai: https://openai.com/chatgpt/pricing/: fetch failed; https://chatgpt.com/pricing: fetch failed",
+    "google: https://one.google.com/about/plans: fetch failed; https://one.google.com/about/ai-plans: fetch failed; https://gemini.google/subscriptions/: fetch failed",
+    "kimi: 页面未渲染出金额（可能需 JS 或登录）",
+    "zai: 页面未渲染出金额（可能需 JS 或登录）",
+    "mistral: https://mistral.ai/pricing: fetch failed; https://mistral.ai/products/le-chat: fetch failed",
+    "devin: https://devin.ai/pricing: fetch failed; https://cognition.ai/pricing: fetch failed; https://app.devin.ai/pricing: 正文过短(5)",
+    "x: https://x.ai/api: fetch failed; https://docs.x.ai/docs/models: fetch failed; https://x.ai/grok: fetch failed",
+    "tencent: 页面未渲染出金额（可能需 JS 或登录）"
+  ],
+  "alerts": 0
+}

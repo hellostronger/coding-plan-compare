@@ -28,6 +28,11 @@ jobs:
         with:
           node-version: 20
 
+      - name: 安装 Playwright（JS 渲染页兜底）
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
       - name: 合并增量数据并刷新 meta
         run: node scripts/update.mjs
 

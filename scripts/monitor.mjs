@@ -70,13 +70,63 @@ async function grabWithFallback(s) {
         errs.push(`${u}: 正文过短(${text.length})`);
         continue;
       }
+      // 静态 HTML 里没有金额 → 价格是 JS 渲染的，交给浏览器
+      if (s.render && amounts(text).length === 0) {
+        const rendered = await renderText(u);
+        if (rendered && amounts(rendered).length > 0) {
+          console.log(`render ${s.id} ← ${u}`);
+          return { url: u, text: rendered };
+        }
+        errs.push(`${u}: 渲染后仍无金额`);
+        continue;
+      }
       if (u !== urls[0]) console.log(`fallback ${s.id} → ${u}`);
       return { url: u, text };
     } catch (e) {
       errs.push(`${u}: ${e.message}`);
+      // 整站抓不到时也试一次浏览器（有的站直接拒绝非浏览器 UA）
+      if (s.render) {
+        try {
+          const rendered = await renderText(u);
+          if (rendered && rendered.length > 400) {
+            console.log(`render-rescue ${s.id} ← ${u}`);
+            return { url: u, text: rendered };
+          }
+        } catch (e2) {
+          errs.push(`${u}(render): ${e2.message}`);
+        }
+      }
     }
   }
   throw new Error(errs.join("; ").slice(0, 220));
+}
+
+// Playwright 兜底（仅 CI/本地装了 playwright 时启用；未安装则抛错回退）
+let browserPromise = null;
+async function getBrowser() {
+  if (!browserPromise) {
+    browserPromise = (async () => {
+      const { chromium } = await import("playwright");
+      return chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    })();
+  }
+  return browserPromise;
+}
+
+async function renderText(url) {
+  const browser = await getBrowser();
+  const page = await browser.newPage({
+    userAgent: UA,
+    viewport: { width: 1280, height: 900 },
+  });
+  try {
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.waitForTimeout(4000); // 等 SPA 渲染出价格
+    const text = await page.evaluate(() => document.body?.innerText || "");
+    return text.replace(/\s+/g, " ").trim();
+  } finally {
+    await page.close();
+  }
 }
 
 // ---------- A. LLM 抽取 ----------
@@ -210,6 +260,23 @@ await writeFile(hashPath, JSON.stringify(state, null, 2) + "\n", "utf8");
 if (Object.keys(extracted.sources).length) {
   await writeFile(extractPath, JSON.stringify(extracted, null, 2) + "\n", "utf8");
 }
+
+// 运行报告落到仓库里，站点可展示；也便于日志被截断时排查
+await writeFile(
+  path.join(root, "data", "monitor-report.json"),
+  JSON.stringify(
+    {
+      checkedAt: new Date().toISOString(),
+      mode: LLM.key ? `llm:${LLM.model}` : "regex",
+      ok: okSources,
+      failed,
+      alerts: alerts.length,
+    },
+    null,
+    2
+  ) + "\n",
+  "utf8"
+);
 
 const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 if (summaryPath) {
