@@ -22,6 +22,7 @@ jobs:
   update:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,6 +38,7 @@ jobs:
         run: node scripts/update.mjs
 
       - name: 抓取官方定价页并对比
+        timeout-minutes: 12
         env:
           # 可选：配置后启用 LLM 结构化抽取（与 github-trending-weekly 同一套 secrets）
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}

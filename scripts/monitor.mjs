@@ -33,7 +33,7 @@ async function grab(url) {
     try {
       const res = await fetch(url, {
         headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.9" },
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(12000),
         redirect: "follow",
       });
       if (res.ok) return res.text();
@@ -42,10 +42,14 @@ async function grab(url) {
     } catch (e) {
       lastErr = e.message;
     }
-    if (attempt === 1) await new Promise(r => setTimeout(r, 1500));
+    if (attempt === 1) await new Promise(r => setTimeout(r, 1200));
   }
   throw new Error(lastErr);
 }
+
+// 总时长预算：超时后跳过剩余源，保证每天都能在合理时间内产出结果
+const DEADLINE = Date.now() + 9 * 60 * 1000;
+const budgetLeft = () => Date.now() < DEADLINE;
 
 function toText(html) {
   return html
@@ -62,6 +66,7 @@ function toText(html) {
 async function grabWithFallback(s) {
   const urls = s.candidates?.length ? s.candidates : [s.url];
   const errs = [];
+  let renderBudget = s.render ? 1 : 0; // 每个源最多一次浏览器渲染，避免候选×渲染爆炸
   for (const u of urls) {
     try {
       const html = await grab(u);
@@ -71,7 +76,8 @@ async function grabWithFallback(s) {
         continue;
       }
       // 静态 HTML 里没有金额 → 价格是 JS 渲染的，交给浏览器
-      if (s.render && amounts(text).length === 0) {
+      if (s.render && renderBudget > 0 && amounts(text).length === 0) {
+        renderBudget--;
         const rendered = await renderText(u);
         if (rendered && amounts(rendered).length > 0) {
           console.log(`render ${s.id} ← ${u}`);
@@ -84,8 +90,9 @@ async function grabWithFallback(s) {
       return { url: u, text };
     } catch (e) {
       errs.push(`${u}: ${e.message}`);
-      // 整站抓不到时也试一次浏览器（有的站直接拒绝非浏览器 UA）
-      if (s.render) {
+      // 整站拒绝非浏览器 UA 时，用唯一一次渲染预算兜底
+      if (renderBudget > 0) {
+        renderBudget--;
         try {
           const rendered = await renderText(u);
           if (rendered && rendered.length > 400) {
@@ -101,7 +108,7 @@ async function grabWithFallback(s) {
   throw new Error(errs.join("; ").slice(0, 220));
 }
 
-// Playwright 兜底（仅 CI/本地装了 playwright 时启用；未安装则抛错回退）
+// Playwright 兜底（仅装了 playwright 时启用；未安装则抛错回退）
 let browserPromise = null;
 async function getBrowser() {
   if (!browserPromise) {
@@ -115,17 +122,14 @@ async function getBrowser() {
 
 async function renderText(url) {
   const browser = await getBrowser();
-  const page = await browser.newPage({
-    userAgent: UA,
-    viewport: { width: 1280, height: 900 },
-  });
+  const page = await browser.newPage({ userAgent: UA, viewport: { width: 1280, height: 900 } });
   try {
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
-    await page.waitForTimeout(4000); // 等 SPA 渲染出价格
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.waitForTimeout(2500); // 等 SPA 渲染出价格
     const text = await page.evaluate(() => document.body?.innerText || "");
     return text.replace(/\s+/g, " ").trim();
   } finally {
-    await page.close();
+    await page.close().catch(() => {});
   }
 }
 
@@ -188,6 +192,10 @@ const okSources = [];
 const extracted = { generatedAt: new Date().toISOString(), model: LLM.key ? LLM.model : null, sources: {} };
 
 for (const s of sources) {
+  if (!budgetLeft()) {
+    failed.push(`${s.id}: 跳过（超出 9 分钟预算）`);
+    continue;
+  }
   try {
     const { url: usedUrl, text } = await grabWithFallback(s);
     if (usedUrl !== s.url) s.url = usedUrl; // 记录实际可用地址（回写到 sources 由人工/pending 决定）
