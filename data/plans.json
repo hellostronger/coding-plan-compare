@@ -33,6 +33,14 @@
       "min": 0.8,
       "max": 3,
       "color": "#94a3b8"
+    },
+    {
+      "id": "unmeasured",
+      "name": "未测区",
+      "range": "仅有价格",
+      "min": 0,
+      "max": 0,
+      "color": "#cbd5e1"
     }
   ],
   "vendors": {
@@ -91,9 +99,73 @@
     "tencent": {
       "name": "Tencent",
       "color": "#2563eb"
+    },
+    "cursor": {
+      "name": "Cursor",
+      "color": "#0ea5e9"
+    },
+    "windsurf": {
+      "name": "Windsurf / Devin Desktop",
+      "color": "#06b6d4"
+    },
+    "replit": {
+      "name": "Replit",
+      "color": "#f43f5e"
+    },
+    "trae": {
+      "name": "Trae (字节)",
+      "color": "#8b5cf6"
+    },
+    "qoder": {
+      "name": "Qoder CN / 通义灵码",
+      "color": "#a855f7"
+    },
+    "oss": {
+      "name": "开源 BYOK",
+      "color": "#64748b"
     }
   },
   "plans": [
+    {
+      "id": "aider",
+      "vendor": "oss",
+      "plan": "Aider（开源）",
+      "price": 0,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "Apache 2.0 免费；搭配 DeepSeek/Qwen API 月成本可压到 ¥10 以内"
+    },
+    {
+      "id": "cline",
+      "vendor": "oss",
+      "plan": "Cline（开源）",
+      "price": 0,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "完全免费无订阅，BYOK 或本地模型；成本=底层模型 token 费"
+    },
+    {
+      "id": "qoder-cn-pro",
+      "vendor": "qoder",
+      "plan": "Qoder CN 专业版",
+      "price": 0,
+      "currency": "CNY",
+      "priceRaw": "¥59/月",
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "原通义灵码，2026/5 更名 Qoder CN；含 2,000 Credits，旗舰版 ¥559/月。价格曾从 ¥49 上调"
+    },
+    {
+      "id": "trae-cn-pro",
+      "vendor": "trae",
+      "plan": "Trae 国内版 Pro",
+      "price": 0,
+      "currency": "CNY",
+      "priceRaw": "¥99/月（连续包月 ¥89）",
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "4,000 积分；另有 ¥49 / ¥239 / ¥699 档。国内个人核心功能免费"
+    },
     {
       "id": "tencent-lite",
       "vendor": "tencent",
@@ -105,6 +177,15 @@
       "inferredTier": true
     },
     {
+      "id": "cursor-plus",
+      "vendor": "cursor",
+      "plan": "Cursor Plus",
+      "price": 8,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "X Subscription 新套餐（2026 重构），年付 $80；旧套餐 Pro $20 仅存量用户保留"
+    },
+    {
       "id": "x-plus",
       "vendor": "x",
       "plan": "X Plus",
@@ -112,15 +193,6 @@
       "multiple": 10,
       "zone": "mid",
       "note": "X 系入门"
-    },
-    {
-      "id": "opencode-go",
-      "vendor": "opencode",
-      "plan": "OpenCode Go",
-      "price": 10,
-      "multiple": 20,
-      "zone": "good",
-      "note": "$10 档里的黑马"
     },
     {
       "id": "command-code",
@@ -132,13 +204,22 @@
       "note": "$10 档里的优等生"
     },
     {
-      "id": "mistral-vibe",
-      "vendor": "mistral",
-      "plan": "Mistral Vibe",
-      "price": 15,
-      "multiple": 30,
+      "id": "opencode-go",
+      "vendor": "opencode",
+      "plan": "OpenCode Go",
+      "price": 10,
+      "multiple": 20,
       "zone": "good",
-      "note": "低价位档里的优等生"
+      "note": "$10 档里的黑马"
+    },
+    {
+      "id": "droid-pro",
+      "vendor": "droid",
+      "plan": "Droid Pro",
+      "price": 15,
+      "multiple": 4.5,
+      "zone": "mid",
+      "note": ""
     },
     {
       "id": "opencode-teams",
@@ -159,22 +240,13 @@
       "note": "Kimi 入门"
     },
     {
-      "id": "droid-pro",
-      "vendor": "droid",
-      "plan": "Droid Pro",
+      "id": "mistral-vibe",
+      "vendor": "mistral",
+      "plan": "Mistral Vibe",
       "price": 15,
-      "multiple": 4.5,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "x-premium",
-      "vendor": "x",
-      "plan": "X Premium",
-      "price": 18,
-      "multiple": 11,
-      "zone": "mid",
-      "note": ""
+      "multiple": 30,
+      "zone": "good",
+      "note": "低价位档里的优等生"
     },
     {
       "id": "zai-lite",
@@ -187,22 +259,13 @@
       "inferredMultiple": true
     },
     {
-      "id": "claude-pro",
-      "vendor": "anthropic",
-      "plan": "Claude Pro",
-      "price": 20,
-      "multiple": 90,
-      "zone": "god",
-      "note": "全图性价比入门天花板；含 5 小时重置窗口与 banked credits"
-    },
-    {
-      "id": "google-ai-pro",
-      "vendor": "google",
-      "plan": "Google AI Pro",
-      "price": 20,
-      "multiple": 35,
-      "zone": "good",
-      "note": "Gemini 生态高性价比入门"
+      "id": "x-premium",
+      "vendor": "x",
+      "plan": "X Premium",
+      "price": 18,
+      "multiple": 11,
+      "zone": "mid",
+      "note": ""
     },
     {
       "id": "chatgpt-plus",
@@ -214,6 +277,15 @@
       "note": "通用订阅，编码倍数中规中矩"
     },
     {
+      "id": "claude-pro",
+      "vendor": "anthropic",
+      "plan": "Claude Pro",
+      "price": 20,
+      "multiple": 90,
+      "zone": "god",
+      "note": "全图性价比入门天花板；含 5 小时重置窗口与 banked credits"
+    },
+    {
       "id": "devin-pro",
       "vendor": "devin",
       "plan": "Devin Pro",
@@ -221,6 +293,15 @@
       "multiple": 7,
       "zone": "mid",
       "note": ""
+    },
+    {
+      "id": "google-ai-pro",
+      "vendor": "google",
+      "plan": "Google AI Pro",
+      "price": 20,
+      "multiple": 35,
+      "zone": "good",
+      "note": "Gemini 生态高性价比入门"
     },
     {
       "id": "tencent-std",
@@ -231,6 +312,42 @@
       "zone": "floor",
       "note": "订阅价 ≈ API 价（档位名依价格推断）",
       "inferredTier": true
+    },
+    {
+      "id": "trae-intl-pro",
+      "vendor": "trae",
+      "plan": "Trae 国际版 Pro",
+      "price": 20,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "trae.ai；Pro+ $60、Ultra $200 另有档位"
+    },
+    {
+      "id": "windsurf-pro",
+      "vendor": "windsurf",
+      "plan": "Windsurf Pro",
+      "price": 20,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "2026/6 被 Cognition 收购后更名 Devin Desktop；额度制改为日/周配额，价格从 $15 上调"
+    },
+    {
+      "id": "replit-core",
+      "vendor": "replit",
+      "plan": "Replit Core",
+      "price": 25,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "年付约 $18–20/月；额度+用量计费，重度 Agent 实际账单可能远超标价"
+    },
+    {
+      "id": "cursor-premium",
+      "vendor": "cursor",
+      "plan": "Cursor Premium",
+      "price": 30,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "约 4× Plus 用量"
     },
     {
       "id": "opencode-plus",
@@ -261,15 +378,6 @@
       "inferredTier": true
     },
     {
-      "id": "x-super",
-      "vendor": "x",
-      "plan": "X Super",
-      "price": 80,
-      "multiple": 12,
-      "zone": "mid",
-      "note": ""
-    },
-    {
       "id": "zai-pro",
       "vendor": "zai",
       "plan": "GLM Coding Pro",
@@ -280,22 +388,13 @@
       "inferredMultiple": true
     },
     {
-      "id": "claude-max-5x",
-      "vendor": "anthropic",
-      "plan": "Claude Max 5x",
-      "price": 100,
-      "multiple": 100,
-      "zone": "god",
-      "note": "5× Pro 用量 + Claude Code + 约 $100 API credits"
-    },
-    {
-      "id": "google-ultra-5x",
-      "vendor": "google",
-      "plan": "Google AI Ultra 5x",
-      "price": 100,
-      "multiple": 40,
-      "zone": "good",
-      "note": "5× 用量档"
+      "id": "x-super",
+      "vendor": "x",
+      "plan": "X Super",
+      "price": 80,
+      "multiple": 12,
+      "zone": "mid",
+      "note": ""
     },
     {
       "id": "chatgpt-pro-10x",
@@ -307,14 +406,40 @@
       "note": "倍数平稳，档位间拉不开差距"
     },
     {
-      "id": "xiaomi-mimo-max",
-      "vendor": "xiaomi",
-      "plan": "Xiaomi MiMo Max",
+      "id": "claude-max-5x",
+      "vendor": "anthropic",
+      "plan": "Claude Max 5x",
       "price": 100,
-      "multiple": 1.2,
-      "zone": "floor",
-      "note": "约等于 API 原价（档位名依价格推断）",
-      "inferredTier": true
+      "multiple": 100,
+      "zone": "god",
+      "note": "5× Pro 用量 + Claude Code + 约 $100 API credits"
+    },
+    {
+      "id": "cursor-super",
+      "vendor": "cursor",
+      "plan": "Cursor Super",
+      "price": 100,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "约 15× Plus 用量"
+    },
+    {
+      "id": "google-ultra-5x",
+      "vendor": "google",
+      "plan": "Google AI Ultra 5x",
+      "price": 100,
+      "multiple": 40,
+      "zone": "good",
+      "note": "5× 用量档"
+    },
+    {
+      "id": "replit-pro",
+      "vendor": "replit",
+      "plan": "Replit Pro",
+      "price": 100,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "最多约 15 名成员共享额度"
     },
     {
       "id": "tencent-pro",
@@ -324,6 +449,16 @@
       "multiple": 1,
       "zone": "floor",
       "note": "订阅价 ≈ API 价（档位名依价格推断）",
+      "inferredTier": true
+    },
+    {
+      "id": "xiaomi-mimo-max",
+      "vendor": "xiaomi",
+      "plan": "Xiaomi MiMo Max",
+      "price": 100,
+      "multiple": 1.2,
+      "zone": "floor",
+      "note": "约等于 API 原价（档位名依价格推断）",
       "inferredTier": true
     },
     {
@@ -390,22 +525,13 @@
       "note": "含约 $200/月 API 平台额度"
     },
     {
-      "id": "google-ultra-20x",
-      "vendor": "google",
-      "plan": "Google AI Ultra 20x",
+      "id": "cursor-ultra",
+      "vendor": "cursor",
+      "plan": "Cursor Ultra",
       "price": 200,
-      "multiple": 85,
-      "zone": "god",
-      "note": "20× AI Pro 用量档，Gemini 生态旗舰"
-    },
-    {
-      "id": "x-ultra",
-      "vendor": "x",
-      "plan": "X Ultra",
-      "price": 200,
-      "multiple": 20,
-      "zone": "good",
-      "note": "X 系最高档"
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "约 50× Plus 用量；旧套餐 Ultra 同为 $200"
     },
     {
       "id": "devin-max",
@@ -415,6 +541,33 @@
       "multiple": 3,
       "zone": "floor",
       "note": "全图性价比最差档：$200 只有 ~3×"
+    },
+    {
+      "id": "google-ultra-20x",
+      "vendor": "google",
+      "plan": "Google AI Ultra 20x",
+      "price": 200,
+      "multiple": 85,
+      "zone": "god",
+      "note": "20× AI Pro 用量档，Gemini 生态旗舰"
+    },
+    {
+      "id": "windsurf-max",
+      "vendor": "windsurf",
+      "plan": "Windsurf Max",
+      "price": 200,
+      "multiple": null,
+      "zone": "unmeasured",
+      "note": "同上"
+    },
+    {
+      "id": "x-ultra",
+      "vendor": "x",
+      "plan": "X Ultra",
+      "price": 200,
+      "multiple": 20,
+      "zone": "good",
+      "note": "X 系最高档"
     },
     {
       "id": "chatgpt-pro-500",
@@ -427,5 +580,6 @@
     }
   ],
   "readingTolerance": "1× 附近的点读数误差 ±0.1×，不做更细的区分",
-  "coverageNote": "本站只收录图上出现的档位；部分厂商还有图上未标注的档位（如 Z.ai 团队档、腾讯其他规格），未收录不代表不存在。"
+  "coverageNote": "本站只收录图上出现的档位；部分厂商还有图上未标注的档位（如 Z.ai 团队档、腾讯其他规格），未收录不代表不存在。",
+  "unmeasuredNote": "未测区的方案只收录价格，没有「API 等价倍数」数据——它们多为额度制或 BYOK，无法与「订阅费能换多少 API 价值」的口径直接比较，故不画入散点图。"
 }

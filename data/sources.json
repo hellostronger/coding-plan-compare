@@ -136,5 +136,56 @@
       "https://mimo.xiaomi.com/"
     ],
     "render": true
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "url": "https://cursor.com/pricing",
+    "candidates": [
+      "https://cursor.com/pricing",
+      "https://www.cursor.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "replit",
+    "name": "Replit",
+    "url": "https://replit.com/pricing",
+    "candidates": [
+      "https://replit.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "trae",
+    "name": "Trae",
+    "url": "https://www.trae.ai/pricing",
+    "candidates": [
+      "https://www.trae.ai/pricing",
+      "https://www.trae.com.cn/pricing",
+      "https://trae.ai/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "qoder",
+    "name": "Qoder CN / 通义灵码",
+    "url": "https://lingma.aliyun.com/pricing",
+    "candidates": [
+      "https://lingma.aliyun.com/pricing",
+      "https://lingma.aliyun.com/lingma/pricing",
+      "https://qoder.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf / Devin Desktop",
+    "url": "https://windsurf.com/pricing",
+    "candidates": [
+      "https://windsurf.com/pricing",
+      "https://devin.ai/pricing"
+    ],
+    "render": true
   }
 ]

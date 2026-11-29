@@ -72,7 +72,9 @@
     </div>
   </header>
 
-  <div class="chart-card"><svg id="chart" viewBox="0 0 1030 620" aria-label="AI coding subscription value chart"></svg></div>
+  <div class="chart-card"><svg id="chart" viewBox="0 0 1030 620" aria-label="AI coding subscription value chart"></svg>
+    <p id="unmeasured-hint" style="margin:6px 6px 0;color:#6b7280;font-size:12.5px;"></p>
+  </div>
 
   <div id="zone-sections"></div>
 
@@ -109,13 +111,13 @@ const LABELS = {
   "x-premium":         { dx: 14,  dy: 0,   anchor: "start" },
   "x-plus":            { dx: -12, dy: 0,   anchor: "end" },
   "kimi-pro":          { dx: 14,  dy: 0,   anchor: "start" },
-  "kimi-ultra":        { dx: -14, dy: 12,  anchor: "end" },
-  "kimi-max":          { dx: -14, dy: -8,  anchor: "end" },
+  "kimi-ultra":        { dx: -10, dy: -14, anchor: "end" },
+  "kimi-max":          { dx: -14, dy: 12,  anchor: "end" },
   "kimi-plus":         { dx: -12, dy: 0,   anchor: "end" },
   "zai-glm-coding":    { dx: 14,  dy: 0,   anchor: "start" },
-  "zai-lite":          { dx: 12,  dy: 14,  anchor: "start" },
-  "zai-pro":           { dx: 12,  dy: -10, anchor: "start" },
-  "zai-max":           { dx: 14,  dy: 0,   anchor: "start" },
+  "zai-lite":          { dx: 10,  dy: 14,  anchor: "start" },
+  "zai-pro":           { dx: -12, dy: -12, anchor: "end" },
+  "zai-max":           { dx: 14,  dy: -2,  anchor: "start" },
   "command-code":      { dx: -12, dy: 6,   anchor: "end" },
   "droid-max":         { dx: 14,  dy: 0,   anchor: "start" },
   "droid-pro":         { dx: 14,  dy: 12,  anchor: "start" },
@@ -148,6 +150,11 @@ async function main() {
   document.getElementById("m-dataDate").textContent = data.dataDate || meta.dataDate || "–";
   document.getElementById("m-lastRun").textContent = (meta.lastRun || "").replace("T", " ").slice(0, 16) || data.dataDate || "–";
   document.getElementById("m-count").textContent = plans.length;
+  const um = plans.filter(p => p.zone === "unmeasured").length;
+  if (um) {
+    document.getElementById("unmeasured-hint").textContent =
+      `图上只画有倍数数据的 ${plans.length - um} 个方案；另有 ${um} 个方案（Cursor / Windsurf / Replit / Trae / Qoder / 开源工具）只有价格、无倍数数据，见下方「未测区」。`;
+  }
   if (data.readingTolerance) {
     const t = document.getElementById("m-tolerance");
     if (t) { t.textContent = data.readingTolerance; t.parentElement.style.display = ""; }
@@ -155,25 +162,22 @@ async function main() {
 
   // 监控状态（有报告才显示）：以「方案」为口径，而不是定价页数量
   try {
-    const [rep, srcs] = await Promise.all([
-      fetch("data/monitor-report.json").then(r => r.json()),
-      fetch("data/sources.json").then(r => r.json()),
-    ]);
+    const rep = await fetch("data/monitor-report.json").then(r => r.json());
     const checked = new Set(rep.ok.map(s => s.split("(")[0]));
     const coveredPlans = plans.filter(p => checked.has(p.vendor)).length;
     document.getElementById("m-monitor").textContent =
       `官方页已核对 ${rep.ok.length}/${rep.ok.length + rep.failed.length} 个 · 覆盖 ${coveredPlans}/${plans.length} 个方案 · ${rep.mode} · ${new Date(rep.checkedAt).toLocaleString("zh-CN", { hour12: false })}`;
     document.getElementById("monitor-chip").style.display = "";
   } catch { /* 无报告则忽略 */ }
-  void srcs;
 
   // ---------- SVG ----------
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("chart");
   const el = (t, at) => { const n = document.createElementNS(NS, t); for (const k in at) n.setAttribute(k, at[k]); return n; };
 
-  // 分档底色带
+  // 分档底色带（未测区不着色）
   for (const z of zones) {
+    if (z.id === "unmeasured") continue;
     const y1 = ly(z.max), y2 = ly(z.min);
     svg.appendChild(el("rect", { x: M.l, y: y1, width: PW, height: y2 - y1, fill: z.color, opacity: 0.07 }));
     const tl = el("text", { x: M.l + PW - 8, y: y1 + 18, "text-anchor": "end", class: "zone-label", fill: z.color });
@@ -204,9 +208,10 @@ async function main() {
   const ref = el("text", { x: M.l + PW - 8, y: ly(1) - 6, "text-anchor": "end", "font-size": 12, fill: "#9ca3af" });
   ref.textContent = "= API price"; svg.appendChild(ref);
 
-  // 点 + 标签
+  // 点 + 标签（只画有倍数数据的方案；未测区不进入散点图）
   const tip = document.getElementById("tip");
-  for (const p of plans) {
+  const measured = plans.filter(p => typeof p.multiple === "number" && p.zone !== "unmeasured");
+  for (const p of measured) {
     const c = vendors[p.vendor].color;
     const g = el("g", { class: "pt", "data-id": p.id });
     const cx = lx(p.price), cy = ly(p.multiple);
@@ -234,6 +239,7 @@ async function main() {
   const zoneById = Object.fromEntries(zones.map(z => [z.id, z]));
   const wrap = document.getElementById("zone-sections");
   for (const z of zones) {
+    if (z.id === "unmeasured") continue;
     const h2 = document.createElement("h2");
     h2.innerHTML = `<span style="color:${z.color}">▍</span>${z.name} <small style="color:#6b7280;font-size:13px">${z.range}</small>`;
     wrap.appendChild(h2);
@@ -253,6 +259,38 @@ async function main() {
         <div class="nums">
           <span class="mult">${p.multiple}<small>× API value</small></span>
           <span class="price">$${p.price}/月</span>
+        </div>
+        <div class="note">${esc(p.note || "—")}</div>`;
+      grid.appendChild(card);
+    }
+    wrap.appendChild(grid);
+  }
+
+  // ---------- 未测区（只收录价格，无倍数） ----------
+  const unmeasured = plans.filter(p => p.zone === "unmeasured");
+  if (unmeasured.length) {
+    const h2 = document.createElement("h2");
+    h2.innerHTML = `<span style="color:#94a3b8">▍</span>未测区 <small style="color:#6b7280;font-size:13px">只有价格，无数倍</small>`;
+    wrap.appendChild(h2);
+    const ps = document.createElement("p");
+    ps.className = "zone-sub";
+    ps.textContent = "多为额度制或 BYOK，无法与「订阅费换多少 API 价值」同口径比较，因此不画进散点图，只列价格。";
+    wrap.appendChild(ps);
+    const grid = document.createElement("div");
+    grid.className = "cards";
+    for (const p of unmeasured) {
+      const card = document.createElement("div");
+      card.className = "card"; card.id = "card-" + p.id;
+      card.style.setProperty("--vc", vendors[p.vendor].color);
+      const priceText = p.currency === "CNY" || p.priceRaw
+        ? (p.priceRaw || `¥${p.price}`)
+        : (p.price === 0 ? "免费" : `$${p.price}/月`);
+      card.innerHTML = `
+        <div class="name">${esc(p.plan)}</div>
+        <div class="vendor">${esc(vendors[p.vendor].name)}</div>
+        <div class="nums">
+          <span class="mult" style="font-size:18px">∞<small> 倍数待测</small></span>
+          <span class="price">${esc(priceText)}</span>
         </div>
         <div class="note">${esc(p.note || "—")}</div>`;
       grid.appendChild(card);
