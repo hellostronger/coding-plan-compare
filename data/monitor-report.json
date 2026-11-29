@@ -1,8 +1,9 @@
 {
-  "checkedAt": "2026-11-29T13:07:28.068Z",
+  "checkedAt": "2026-11-29T13:20:41.235Z",
   "mode": "regex",
   "ok": [
     "anthropic(regex:33)",
+    "openai(regex:62)",
     "google(regex:3)",
     "kimi(regex:15)",
     "zai(regex:7)",
@@ -11,10 +12,17 @@
     "ollama(regex:60)",
     "devin(regex:4)",
     "x(regex:7)",
-    "tencent(regex:11)"
+    "tencent(regex:11)",
+    "droid(regex:8)",
+    "command(regex:18)",
+    "cursor(regex:5)",
+    "replit(regex:9)",
+    "trae(regex:4)",
+    "windsurf(regex:4)"
   ],
   "failed": [
-    "openai: 页面未渲染出金额（可能需 JS 或登录）"
+    "xiaomi: 页面未渲染出金额（可能需 JS 或登录）",
+    "qoder: 页面未渲染出金额（可能需 JS 或登录）"
   ],
   "alerts": 0
 }
