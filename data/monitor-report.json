@@ -1,20 +1,20 @@
 {
-  "checkedAt": "2026-11-29T12:48:21.923Z",
+  "checkedAt": "2026-11-29T13:07:28.068Z",
   "mode": "regex",
   "ok": [
     "anthropic(regex:33)",
+    "google(regex:3)",
     "kimi(regex:15)",
+    "zai(regex:7)",
+    "mistral(regex:6)",
     "opencode(regex:14)",
     "ollama(regex:60)",
     "devin(regex:4)",
+    "x(regex:7)",
     "tencent(regex:11)"
   ],
   "failed": [
-    "openai: https://openai.com/chatgpt/pricing/: fetch failed; https://openai.com/chatgpt/pricing/(render): Cannot find package 'playwright' imported from C:\\Users\\strong\\.zcode\\workspace\\1795793733307-b6469172-af1a-488e-8f37-9f40b6",
-    "google: https://one.google.com/about/plans: fetch failed; https://one.google.com/about/ai-plans: fetch failed; https://gemini.google/subscriptions/: fetch failed",
-    "zai: https://z.ai/model-api: Cannot find package 'playwright' imported from C:\\Users\\strong\\.zcode\\workspace\\1795793733307-b6469172-af1a-488e-8f37-9f40b6338c28\\coding-plan-compare\\scripts\\monitor.mjs; https://bigmodel.cn/pric",
-    "mistral: https://mistral.ai/pricing: fetch failed; https://mistral.ai/products/le-chat: fetch failed",
-    "x: https://x.ai/api: fetch failed; https://docs.x.ai/docs/models: fetch failed; https://x.ai/grok: fetch failed"
+    "openai: 页面未渲染出金额（可能需 JS 或登录）"
   ],
   "alerts": 0
 }
