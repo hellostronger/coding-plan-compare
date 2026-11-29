@@ -270,7 +270,7 @@
       "vendor": "kimi",
       "plan": "Kimi Ultra",
       "price": 150,
-      "multiple": 8.5,
+      "multiple": 8.6,
       "zone": "mid",
       "note": ""
     },
@@ -296,8 +296,8 @@
       "id": "zai-glm-coding",
       "vendor": "zai",
       "plan": "Z.ai GLM Coding",
-      "price": 150,
-      "multiple": 8.5,
+      "price": 155,
+      "multiple": 8.3,
       "zone": "mid",
       "note": "GLM 系编码套餐"
     },
