@@ -120,6 +120,15 @@ async function getBrowser() {
   return browserPromise;
 }
 
+async function closeBrowser() {
+  if (!browserPromise) return;
+  try {
+    const b = await browserPromise;
+    await b.close();
+  } catch { /* ignore */ }
+  browserPromise = null;
+}
+
 async function renderText(url) {
   const browser = await getBrowser();
   const page = await browser.newPage({ userAgent: UA, viewport: { width: 1280, height: 900 } });
@@ -263,6 +272,9 @@ for (const s of sources) {
 }
 
 function norm(s) { return String(s).toLowerCase().replace(/[\s\-_·]/g, ""); }
+
+// 关闭浏览器实例，否则 Node 进程不会退出（CI 里会一直挂到 step 超时）
+await closeBrowser();
 
 await writeFile(hashPath, JSON.stringify(state, null, 2) + "\n", "utf8");
 if (Object.keys(extracted.sources).length) {
