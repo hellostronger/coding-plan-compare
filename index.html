@@ -76,7 +76,8 @@
   <div id="zone-sections"></div>
 
   <footer>
-    <p>⚠️ 免责：所有倍数为<b>估算值</b>，基于 Adam Holter（Ironwood AI CTO）2026-11-28 定价散点图；「档位名依价格推断」的条目（腾讯 / 小米 / ChatGPT Pro 部分档）为依据图中点位推断，未必与官方命名一致。充值前请以各家官网实时规则为准。</p>
+    <p id="coverage-note">⚠️ 收录范围：本站只收录原图出现的档位；部分厂商还有图上未标注的档位（如 Z.ai 团队档、腾讯其他规格），未收录不代表不存在。</p>
+    <p>⚠️ 免责：所有倍数为<b>估算值</b>，基于 Adam Holter（Ironwood AI CTO）2026-11-28 定价散点图；标记「倍数为推算」的条目按官方积分比例换算，非图上读值；「档位名推断」的条目（腾讯 / 小米 / ChatGPT Pro 部分档）为依据图中点位推断，未必与官方命名一致。充值前请以各家官网实时规则为准。</p>
     <p>倍数是「跑满才有」的倍数：只用 10% 额度，实际性价比就是倍数的 1/10。1× 按量付费对轻度用户反而最诚实。</p>
     <p>每天北京时间 08:30 由 GitHub Actions 自动更新 · <a href="https://github.com/hellostronger/coding-plan-compare/actions">运行记录</a></p>
   </footer>
@@ -111,6 +112,9 @@ const LABELS = {
   "kimi-max":          { dx: -14, dy: -8,  anchor: "end" },
   "kimi-plus":         { dx: -12, dy: 0,   anchor: "end" },
   "zai-glm-coding":    { dx: 14,  dy: 0,   anchor: "start" },
+  "zai-lite":          { dx: 12,  dy: 14,  anchor: "start" },
+  "zai-pro":           { dx: 12,  dy: -10, anchor: "start" },
+  "zai-max":           { dx: 14,  dy: 0,   anchor: "start" },
   "command-code":      { dx: -12, dy: 6,   anchor: "end" },
   "droid-max":         { dx: 14,  dy: 0,   anchor: "start" },
   "droid-pro":         { dx: 14,  dy: 12,  anchor: "start" },
@@ -229,7 +233,7 @@ async function main() {
       card.className = "card"; card.id = "card-" + p.id;
       card.style.setProperty("--vc", vendors[p.vendor].color);
       card.innerHTML = `
-        <div class="name">${esc(p.plan)}${p.inferredTier ? '<span class="badge inf">档位名推断</span>' : ""}</div>
+        <div class="name">${esc(p.plan)}${p.inferredTier ? '<span class="badge inf">档位名推断</span>' : ""}${p.inferredMultiple ? '<span class="badge inf">倍数为推算</span>' : ""}</div>
         <div class="vendor">${esc(vendors[p.vendor].name)}</div>
         <div class="nums">
           <span class="mult">${p.multiple}<small>× API value</small></span>

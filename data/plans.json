@@ -95,6 +95,98 @@
   },
   "plans": [
     {
+      "id": "tencent-lite",
+      "vendor": "tencent",
+      "plan": "Tencent 入门档",
+      "price": 5,
+      "multiple": 1,
+      "zone": "floor",
+      "note": "图中紧贴 1× 线（略低于线属估算误差），订阅 ≈ API 直付（档位名依价格推断）",
+      "inferredTier": true
+    },
+    {
+      "id": "x-plus",
+      "vendor": "x",
+      "plan": "X Plus",
+      "price": 8,
+      "multiple": 10,
+      "zone": "mid",
+      "note": "X 系入门"
+    },
+    {
+      "id": "opencode-go",
+      "vendor": "opencode",
+      "plan": "OpenCode Go",
+      "price": 10,
+      "multiple": 20,
+      "zone": "good",
+      "note": "$10 档里的黑马"
+    },
+    {
+      "id": "command-code",
+      "vendor": "command",
+      "plan": "Command Code",
+      "price": 10,
+      "multiple": 14,
+      "zone": "mid",
+      "note": "$10 档里的优等生"
+    },
+    {
+      "id": "mistral-vibe",
+      "vendor": "mistral",
+      "plan": "Mistral Vibe",
+      "price": 15,
+      "multiple": 30,
+      "zone": "good",
+      "note": "低价位档里的优等生"
+    },
+    {
+      "id": "opencode-teams",
+      "vendor": "opencode",
+      "plan": "Go Teams",
+      "price": 15,
+      "multiple": 10,
+      "zone": "mid",
+      "note": "团队档"
+    },
+    {
+      "id": "kimi-plus",
+      "vendor": "kimi",
+      "plan": "Kimi Plus",
+      "price": 15,
+      "multiple": 5.5,
+      "zone": "mid",
+      "note": "Kimi 入门"
+    },
+    {
+      "id": "droid-pro",
+      "vendor": "droid",
+      "plan": "Droid Pro",
+      "price": 15,
+      "multiple": 4.5,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "x-premium",
+      "vendor": "x",
+      "plan": "X Premium",
+      "price": 18,
+      "multiple": 11,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "zai-lite",
+      "vendor": "zai",
+      "plan": "GLM Coding Lite",
+      "price": 18,
+      "multiple": 5.5,
+      "zone": "mid",
+      "note": "官方 $18/月（周 1 万积分）；倍数按积分单价比例推算，图上未单独标点",
+      "inferredMultiple": true
+    },
+    {
       "id": "claude-pro",
       "vendor": "anthropic",
       "plan": "Claude Pro",
@@ -104,6 +196,90 @@
       "note": "全图性价比入门天花板；含 5 小时重置窗口与 banked credits"
     },
     {
+      "id": "google-ai-pro",
+      "vendor": "google",
+      "plan": "Google AI Pro",
+      "price": 20,
+      "multiple": 35,
+      "zone": "good",
+      "note": "Gemini 生态高性价比入门"
+    },
+    {
+      "id": "chatgpt-plus",
+      "vendor": "openai",
+      "plan": "ChatGPT Plus",
+      "price": 20,
+      "multiple": 15,
+      "zone": "mid",
+      "note": "通用订阅，编码倍数中规中矩"
+    },
+    {
+      "id": "devin-pro",
+      "vendor": "devin",
+      "plan": "Devin Pro",
+      "price": 20,
+      "multiple": 7,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "tencent-std",
+      "vendor": "tencent",
+      "plan": "Tencent 标准档",
+      "price": 20,
+      "multiple": 1,
+      "zone": "floor",
+      "note": "订阅价 ≈ API 价（档位名依价格推断）",
+      "inferredTier": true
+    },
+    {
+      "id": "opencode-plus",
+      "vendor": "opencode",
+      "plan": "Go Plus",
+      "price": 30,
+      "multiple": 10,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "kimi-pro",
+      "vendor": "kimi",
+      "plan": "Kimi Pro",
+      "price": 30,
+      "multiple": 11,
+      "zone": "mid",
+      "note": "Kimi 系倍数最高档"
+    },
+    {
+      "id": "xiaomi-mimo",
+      "vendor": "xiaomi",
+      "plan": "Xiaomi MiMo",
+      "price": 50,
+      "multiple": 1.1,
+      "zone": "floor",
+      "note": "约等于 API 原价（档位名依价格推断）",
+      "inferredTier": true
+    },
+    {
+      "id": "x-super",
+      "vendor": "x",
+      "plan": "X Super",
+      "price": 80,
+      "multiple": 12,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "zai-pro",
+      "vendor": "zai",
+      "plan": "GLM Coding Pro",
+      "price": 80,
+      "multiple": 7.5,
+      "zone": "mid",
+      "note": "官方 $80/月（6× Lite 积分，最受欢迎档）；倍数按积分单价比例推算，图上未单独标点",
+      "inferredMultiple": true
+    },
+    {
       "id": "claude-max-5x",
       "vendor": "anthropic",
       "plan": "Claude Max 5x",
@@ -111,6 +287,98 @@
       "multiple": 100,
       "zone": "god",
       "note": "5× Pro 用量 + Claude Code + 约 $100 API credits"
+    },
+    {
+      "id": "google-ultra-5x",
+      "vendor": "google",
+      "plan": "Google AI Ultra 5x",
+      "price": 100,
+      "multiple": 40,
+      "zone": "good",
+      "note": "5× 用量档"
+    },
+    {
+      "id": "chatgpt-pro-10x",
+      "vendor": "openai",
+      "plan": "ChatGPT Pro 10x",
+      "price": 100,
+      "multiple": 30,
+      "zone": "good",
+      "note": "倍数平稳，档位间拉不开差距"
+    },
+    {
+      "id": "xiaomi-mimo-max",
+      "vendor": "xiaomi",
+      "plan": "Xiaomi MiMo Max",
+      "price": 100,
+      "multiple": 1.2,
+      "zone": "floor",
+      "note": "约等于 API 原价（档位名依价格推断）",
+      "inferredTier": true
+    },
+    {
+      "id": "tencent-pro",
+      "vendor": "tencent",
+      "plan": "Tencent 专业档",
+      "price": 100,
+      "multiple": 1,
+      "zone": "floor",
+      "note": "订阅价 ≈ API 价（档位名依价格推断）",
+      "inferredTier": true
+    },
+    {
+      "id": "kimi-max",
+      "vendor": "kimi",
+      "plan": "Kimi Max",
+      "price": 120,
+      "multiple": 8,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "ollama",
+      "vendor": "ollama",
+      "plan": "Ollama",
+      "price": 120,
+      "multiple": 6,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "chatgpt-pro-20x",
+      "vendor": "openai",
+      "plan": "ChatGPT Pro 20x",
+      "price": 150,
+      "multiple": 30,
+      "zone": "good",
+      "note": "与 10x 档同倍数，量更大"
+    },
+    {
+      "id": "kimi-ultra",
+      "vendor": "kimi",
+      "plan": "Kimi Ultra",
+      "price": 150,
+      "multiple": 8.6,
+      "zone": "mid",
+      "note": ""
+    },
+    {
+      "id": "droid-max",
+      "vendor": "droid",
+      "plan": "Droid Max",
+      "price": 160,
+      "multiple": 14,
+      "zone": "mid",
+      "note": "Droid 旗舰"
+    },
+    {
+      "id": "zai-max",
+      "vendor": "zai",
+      "plan": "GLM Coding Max",
+      "price": 168,
+      "multiple": 8.3,
+      "zone": "mid",
+      "note": "官方 $168/月（14× Lite 积分）；倍数为图上读值。团队档另有 Team Standard $88/座、Team Premium $188/座"
     },
     {
       "id": "claude-ultra",
@@ -131,96 +399,6 @@
       "note": "20× AI Pro 用量档，Gemini 生态旗舰"
     },
     {
-      "id": "google-ultra-5x",
-      "vendor": "google",
-      "plan": "Google AI Ultra 5x",
-      "price": 100,
-      "multiple": 40,
-      "zone": "good",
-      "note": "5× 用量档"
-    },
-    {
-      "id": "google-ai-pro",
-      "vendor": "google",
-      "plan": "Google AI Pro",
-      "price": 20,
-      "multiple": 35,
-      "zone": "good",
-      "note": "Gemini 生态高性价比入门"
-    },
-    {
-      "id": "mistral-vibe",
-      "vendor": "mistral",
-      "plan": "Mistral Vibe",
-      "price": 15,
-      "multiple": 30,
-      "zone": "good",
-      "note": "低价位档里的优等生"
-    },
-    {
-      "id": "chatgpt-pro-10x",
-      "vendor": "openai",
-      "plan": "ChatGPT Pro 10x",
-      "price": 100,
-      "multiple": 30,
-      "zone": "good",
-      "note": "倍数平稳，档位间拉不开差距"
-    },
-    {
-      "id": "chatgpt-pro-20x",
-      "vendor": "openai",
-      "plan": "ChatGPT Pro 20x",
-      "price": 150,
-      "multiple": 30,
-      "zone": "good",
-      "note": "与 10x 档同倍数，量更大"
-    },
-    {
-      "id": "chatgpt-pro-500",
-      "vendor": "openai",
-      "plan": "ChatGPT Pro 500",
-      "price": 500,
-      "multiple": 30,
-      "zone": "good",
-      "note": "$500 顶配档，倍数仍是 ~30×"
-    },
-    {
-      "id": "chatgpt-plus",
-      "vendor": "openai",
-      "plan": "ChatGPT Plus",
-      "price": 20,
-      "multiple": 15,
-      "zone": "mid",
-      "note": "通用订阅，编码倍数中规中矩"
-    },
-    {
-      "id": "opencode-go",
-      "vendor": "opencode",
-      "plan": "OpenCode Go",
-      "price": 10,
-      "multiple": 20,
-      "zone": "good",
-      "note": "$10 档里的黑马"
-    },
-    {
-      "id": "opencode-plus",
-      "vendor": "opencode",
-      "plan": "Go Plus",
-      "price": 30,
-      "multiple": 10,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "opencode-teams",
-      "vendor": "opencode",
-      "plan": "Go Teams",
-      "price": 15,
-      "multiple": 10,
-      "zone": "mid",
-      "note": "团队档"
-    },
-    {
       "id": "x-ultra",
       "vendor": "x",
       "plan": "X Ultra",
@@ -228,123 +406,6 @@
       "multiple": 20,
       "zone": "good",
       "note": "X 系最高档"
-    },
-    {
-      "id": "x-super",
-      "vendor": "x",
-      "plan": "X Super",
-      "price": 80,
-      "multiple": 12,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "x-premium",
-      "vendor": "x",
-      "plan": "X Premium",
-      "price": 18,
-      "multiple": 11,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "x-plus",
-      "vendor": "x",
-      "plan": "X Plus",
-      "price": 8,
-      "multiple": 10,
-      "zone": "mid",
-      "note": "X 系入门"
-    },
-    {
-      "id": "kimi-pro",
-      "vendor": "kimi",
-      "plan": "Kimi Pro",
-      "price": 30,
-      "multiple": 11,
-      "zone": "mid",
-      "note": "Kimi 系倍数最高档"
-    },
-    {
-      "id": "kimi-ultra",
-      "vendor": "kimi",
-      "plan": "Kimi Ultra",
-      "price": 150,
-      "multiple": 8.6,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "kimi-max",
-      "vendor": "kimi",
-      "plan": "Kimi Max",
-      "price": 120,
-      "multiple": 8,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "kimi-plus",
-      "vendor": "kimi",
-      "plan": "Kimi Plus",
-      "price": 15,
-      "multiple": 5.5,
-      "zone": "mid",
-      "note": "Kimi 入门"
-    },
-    {
-      "id": "zai-glm-coding",
-      "vendor": "zai",
-      "plan": "Z.ai GLM Coding",
-      "price": 155,
-      "multiple": 8.3,
-      "zone": "mid",
-      "note": "GLM 系编码套餐"
-    },
-    {
-      "id": "command-code",
-      "vendor": "command",
-      "plan": "Command Code",
-      "price": 10,
-      "multiple": 14,
-      "zone": "mid",
-      "note": "$10 档里的优等生"
-    },
-    {
-      "id": "droid-max",
-      "vendor": "droid",
-      "plan": "Droid Max",
-      "price": 160,
-      "multiple": 14,
-      "zone": "mid",
-      "note": "Droid 旗舰"
-    },
-    {
-      "id": "droid-pro",
-      "vendor": "droid",
-      "plan": "Droid Pro",
-      "price": 15,
-      "multiple": 4.5,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "devin-pro",
-      "vendor": "devin",
-      "plan": "Devin Pro",
-      "price": 20,
-      "multiple": 7,
-      "zone": "mid",
-      "note": ""
-    },
-    {
-      "id": "ollama",
-      "vendor": "ollama",
-      "plan": "Ollama",
-      "price": 120,
-      "multiple": 6,
-      "zone": "mid",
-      "note": ""
     },
     {
       "id": "devin-max",
@@ -356,55 +417,15 @@
       "note": "全图性价比最差档：$200 只有 ~3×"
     },
     {
-      "id": "xiaomi-mimo",
-      "vendor": "xiaomi",
-      "plan": "Xiaomi MiMo",
-      "price": 50,
-      "multiple": 1.1,
-      "zone": "floor",
-      "note": "约等于 API 原价（档位名依价格推断）",
-      "inferredTier": true
-    },
-    {
-      "id": "xiaomi-mimo-max",
-      "vendor": "xiaomi",
-      "plan": "Xiaomi MiMo Max",
-      "price": 100,
-      "multiple": 1.2,
-      "zone": "floor",
-      "note": "约等于 API 原价（档位名依价格推断）",
-      "inferredTier": true
-    },
-    {
-      "id": "tencent-lite",
-      "vendor": "tencent",
-      "plan": "Tencent 入门档",
-      "price": 5,
-      "multiple": 1,
-      "zone": "floor",
-      "note": "图中紧贴 1× 线（略低于线属估算误差），订阅 ≈ API 直付（档位名依价格推断）",
-      "inferredTier": true
-    },
-    {
-      "id": "tencent-std",
-      "vendor": "tencent",
-      "plan": "Tencent 标准档",
-      "price": 20,
-      "multiple": 1,
-      "zone": "floor",
-      "note": "订阅价 ≈ API 价（档位名依价格推断）",
-      "inferredTier": true
-    },
-    {
-      "id": "tencent-pro",
-      "vendor": "tencent",
-      "plan": "Tencent 专业档",
-      "price": 100,
-      "multiple": 1,
-      "zone": "floor",
-      "note": "订阅价 ≈ API 价（档位名依价格推断）",
-      "inferredTier": true
+      "id": "chatgpt-pro-500",
+      "vendor": "openai",
+      "plan": "ChatGPT Pro 500",
+      "price": 500,
+      "multiple": 30,
+      "zone": "good",
+      "note": "$500 顶配档，倍数仍是 ~30×"
     }
   ],
-  "readingTolerance": "1× 附近的点读数误差 ±0.1×，不做更细的区分"
+  "readingTolerance": "1× 附近的点读数误差 ±0.1×，不做更细的区分",
+  "coverageNote": "本站只收录图上出现的档位；部分厂商还有图上未标注的档位（如 Z.ai 团队档、腾讯其他规格），未收录不代表不存在。"
 }
