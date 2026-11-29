@@ -106,5 +106,35 @@
       "https://cloud.tencent.com/document/product/1729/97731"
     ],
     "render": true
+  },
+  {
+    "id": "droid",
+    "name": "Droid (Factory)",
+    "url": "https://factory.ai/pricing",
+    "candidates": [
+      "https://factory.ai/pricing",
+      "https://app.factory.ai/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "command",
+    "name": "Command Code",
+    "url": "https://commandcode.ai/pricing",
+    "candidates": [
+      "https://commandcode.ai/pricing",
+      "https://www.commandcode.ai/"
+    ],
+    "render": true
+  },
+  {
+    "id": "xiaomi",
+    "name": "Xiaomi MiMo",
+    "url": "https://platform.mimo.xiaomi.com/",
+    "candidates": [
+      "https://platform.mimo.xiaomi.com/",
+      "https://mimo.xiaomi.com/"
+    ],
+    "render": true
   }
 ]

@@ -153,14 +153,19 @@ async function main() {
     if (t) { t.textContent = data.readingTolerance; t.parentElement.style.display = ""; }
   }
 
-  // 监控状态（有报告才显示）
+  // 监控状态（有报告才显示）：以「方案」为口径，而不是定价页数量
   try {
-    const rep = await fetch("data/monitor-report.json").then(r => r.json());
-    const total = rep.ok.length + rep.failed.length;
+    const [rep, srcs] = await Promise.all([
+      fetch("data/monitor-report.json").then(r => r.json()),
+      fetch("data/sources.json").then(r => r.json()),
+    ]);
+    const checked = new Set(rep.ok.map(s => s.split("(")[0]));
+    const coveredPlans = plans.filter(p => checked.has(p.vendor)).length;
     document.getElementById("m-monitor").textContent =
-      `已核对 ${rep.ok.length}/${total} 个官方定价页 · ${rep.mode} · ${new Date(rep.checkedAt).toLocaleString("zh-CN", { hour12: false })}`;
+      `官方页已核对 ${rep.ok.length}/${rep.ok.length + rep.failed.length} 个 · 覆盖 ${coveredPlans}/${plans.length} 个方案 · ${rep.mode} · ${new Date(rep.checkedAt).toLocaleString("zh-CN", { hour12: false })}`;
     document.getElementById("monitor-chip").style.display = "";
   } catch { /* 无报告则忽略 */ }
+  void srcs;
 
   // ---------- SVG ----------
   const NS = "http://www.w3.org/2000/svg";
