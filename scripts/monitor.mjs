@@ -58,6 +58,27 @@ function toText(html) {
     .trim();
 }
 
+// 按 candidates 顺序尝试，返回第一个能抓到正文的 URL
+async function grabWithFallback(s) {
+  const urls = s.candidates?.length ? s.candidates : [s.url];
+  const errs = [];
+  for (const u of urls) {
+    try {
+      const html = await grab(u);
+      const text = toText(html);
+      if (text.length < 400) {
+        errs.push(`${u}: 正文过短(${text.length})`);
+        continue;
+      }
+      if (u !== urls[0]) console.log(`fallback ${s.id} → ${u}`);
+      return { url: u, text };
+    } catch (e) {
+      errs.push(`${u}: ${e.message}`);
+    }
+  }
+  throw new Error(errs.join("; ").slice(0, 220));
+}
+
 // ---------- A. LLM 抽取 ----------
 async function llmExtract(name, text) {
   const prompt = `你是定价数据抽取器。下面是一个 AI 产品定价页的正文文本。
@@ -118,8 +139,8 @@ const extracted = { generatedAt: new Date().toISOString(), model: LLM.key ? LLM.
 
 for (const s of sources) {
   try {
-    const html = await grab(s.url);
-    const text = toText(html);
+    const { url: usedUrl, text } = await grabWithFallback(s);
+    if (usedUrl !== s.url) s.url = usedUrl; // 记录实际可用地址（回写到 sources 由人工/pending 决定）
 
     if (LLM.key) {
       // —— LLM 模式
