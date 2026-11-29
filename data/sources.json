@@ -14,6 +14,8 @@
     "url": "https://openai.com/chatgpt/pricing/",
     "candidates": [
       "https://openai.com/chatgpt/pricing/",
+      "https://platform.openai.com/docs/pricing",
+      "https://openai.com/api/pricing/",
       "https://chatgpt.com/pricing"
     ],
     "render": true
