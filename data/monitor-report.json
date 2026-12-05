@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T01:23:31.870Z",
+  "checkedAt": "2026-12-05T08:16:47.444Z",
   "mode": "regex",
   "ok": [
     "anthropic(regex:33)",
@@ -18,11 +18,11 @@
     "cursor(regex:5)",
     "replit(regex:9)",
     "trae(regex:4)",
-    "qoder(regex:1)",
     "windsurf(regex:4)"
   ],
   "failed": [
-    "xiaomi: 页面未渲染出金额（可能需 JS 或登录）"
+    "xiaomi: 页面未渲染出金额（可能需 JS 或登录）",
+    "qoder: 页面未渲染出金额（可能需 JS 或登录）"
   ],
   "alerts": 0
 }
