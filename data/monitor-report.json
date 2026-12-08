@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-07T08:48:10.825Z",
+  "checkedAt": "2026-12-08T11:10:39.813Z",
   "mode": "regex",
   "ok": [
     "anthropic(regex:33)",
-    "openai(regex:62)",
+    "openai(regex:6)",
     "google(regex:3)",
     "kimi(regex:15)",
     "zai(regex:7)",
