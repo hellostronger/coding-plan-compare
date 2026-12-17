@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T11:54:23.346Z",
+  "checkedAt": "2026-12-17T06:25:38.169Z",
   "mode": "regex",
   "ok": [
     "anthropic(regex:33)",
@@ -12,16 +12,16 @@
     "ollama(regex:63)",
     "devin(regex:4)",
     "x(regex:7)",
-    "tencent(regex:39)",
+    "tencent(regex:40)",
     "droid(regex:8)",
     "command(regex:18)",
     "cursor(regex:5)",
     "replit(regex:9)",
+    "trae(regex:4)",
     "windsurf(regex:4)"
   ],
   "failed": [
     "xiaomi: 页面未渲染出金额（可能需 JS 或登录）",
-    "trae: https://www.trae.ai/pricing: 正文过短(11); https://www.trae.com.cn/pricing: HTTP 403; https://www.trae.com.cn/pricing(render): page.goto: Download is starting\nCall log:\n  - navigating to \"https://www.trae.com.cn/pricing\", wa",
     "qoder: 页面未渲染出金额（可能需 JS 或登录）"
   ],
   "alerts": 0
