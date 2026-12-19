@@ -1,0 +1,12 @@
+{
+  "name": "coding-plan-compare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "monitor": "node scripts/monitor.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

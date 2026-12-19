@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Coding 订阅性价比天梯图 · Coding Plan Compare</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #1f2937; --sub: #6b7280;
+    --line: #e5e7eb; --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+  header h1 { font-size: 26px; margin: 8px 0 6px; }
+  header .sub { color: var(--sub); font-size: 14px; line-height: 1.7; }
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .meta-bar .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 14px; font-size: 13px; color: var(--sub); }
+  .meta-bar .chip b { color: var(--ink); }
+  .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; margin: 18px 0 30px; overflow-x: auto; }
+  svg { display: block; min-width: 760px; width: 100%; height: auto; }
+  .pt { cursor: pointer; }
+  .pt circle { transition: r .12s; }
+  .pt:hover circle { r: 10; }
+  .pt-label { font-size: 12px; pointer-events: none; }
+  .zone-label { font-size: 13px; font-weight: bold; opacity: .75; }
+  #tip { position: fixed; z-index: 50; background: #111827; color: #f9fafb; border-radius: 10px;
+    padding: 10px 14px; font-size: 13px; line-height: 1.6; pointer-events: none; display: none;
+    max-width: 280px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  #tip b { color: #fbbf24; }
+  h2 { font-size: 20px; margin: 34px 0 6px; }
+  .zone-sub { color: var(--sub); font-size: 13px; margin: 0 0 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    border-left: 5px solid var(--vc, #999); transition: box-shadow .2s, transform .2s; }
+  .card.flash { box-shadow: 0 0 0 3px var(--vc, #999); transform: translateY(-2px); }
+  .card .name { font-weight: bold; font-size: 16px; }
+  .card .vendor { color: var(--sub); font-size: 12px; margin-top: 2px; }
+  .card .nums { display: flex; gap: 18px; margin: 10px 0 8px; align-items: baseline; }
+  .card .mult { font-size: 24px; font-weight: 800; color: var(--vc, #333); }
+  .card .mult small { font-size: 12px; font-weight: normal; color: var(--sub); }
+  .card .price { color: var(--sub); font-size: 14px; }
+  .card .note { color: var(--sub); font-size: 12.5px; line-height: 1.6; }
+  .card .badge { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--sub); margin-left: 8px; vertical-align: 2px; }
+  .card .badge.inf { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
+  footer { margin-top: 40px; color: var(--sub); font-size: 12.5px; line-height: 1.8;
+    border-top: 1px solid var(--line); padding-top: 16px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Coding 订阅性价比天梯图</h1>
+    <p class="sub">
+      横轴：<b>月费（USD）</b>（对数）；纵轴：<b>每 1 美元订阅费能撬动的 API 价值倍数</b>（对数）。
+      数据口径：各方案当前最划算的模型；Claude / ChatGPT / Google 计入近 30 天重置与 banked credits；Gemini 初步估算。
+      点击图上的点，直接跳到对应方案的明细卡。
+    </p>
+    <div class="meta-bar">
+      <span class="chip">数据日期：<b id="m-dataDate">–</b></span>
+      <span class="chip">最近更新：<b id="m-lastRun">–</b></span>
+      <span class="chip">方案数：<b id="m-count">–</b></span>
+      <span class="chip">来源：<b>Adam Holter (Ironwood AI)</b></span>
+      <span class="chip" style="display:none">读数容差：<b id="m-tolerance">–</b></span>
+      <span class="chip"><a href="https://github.com/hellostronger/coding-plan-compare" style="color:inherit">GitHub 仓库 ↗</a></span>
+      <span class="chip" id="monitor-chip" style="display:none">监控：<b id="m-monitor">–</b></span>
+    </div>
+  </header>
+
+  <div class="chart-card"><svg id="chart" viewBox="0 0 1030 620" aria-label="AI coding subscription value chart"></svg>
+    <p id="unmeasured-hint" style="margin:6px 6px 0;color:#6b7280;font-size:12.5px;"></p>
+  </div>
+
+  <div id="zone-sections"></div>
+
+  <footer>
+    <p id="coverage-note">⚠️ 收录范围：本站只收录原图出现的档位；部分厂商还有图上未标注的档位（如 Z.ai 团队档、腾讯其他规格），未收录不代表不存在。</p>
+    <p>⚠️ 免责：所有倍数为<b>估算值</b>，基于 Adam Holter（Ironwood AI CTO）2026-11-28 定价散点图；标记「倍数为推算」的条目按官方积分比例换算，非图上读值；「档位名推断」的条目（腾讯 / 小米 / ChatGPT Pro 部分档）为依据图中点位推断，未必与官方命名一致。充值前请以各家官网实时规则为准。</p>
+    <p>倍数是「跑满才有」的倍数：只用 10% 额度，实际性价比就是倍数的 1/10。1× 按量付费对轻度用户反而最诚实。</p>
+    <p>每天北京时间 08:30 由 GitHub Actions 自动更新 · <a href="https://github.com/hellostronger/coding-plan-compare/actions">运行记录</a></p>
+  </footer>
+</div>
+<div id="tip"></div>
+
+<script>
+const VENDOR_LABEL = { "anthropic": "Claude / Anthropic", "google": "Google", "openai": "OpenAI", "x": "X (xAI)", "kimi": "Kimi", "zai": "Z.ai", "droid": "Droid", "devin": "Devin", "mistral": "Mistral", "opencode": "OpenCode", "command": "Command Code", "ollama": "Ollama", "xiaomi": "Xiaomi", "tencent": "Tencent" };
+
+// 标签摆放（模仿原图）：anchor + 偏移
+const LABELS = {
+  "claude-pro":        { dx: -12, dy: 0,  anchor: "end" },
+  "claude-max-5x":     { dx: 4,   dy: -12, anchor: "start" },
+  "claude-ultra":      { dx: 14,  dy: -4,  anchor: "start" },
+  "google-ultra-20x":  { dx: 14,  dy: 12,  anchor: "start" },
+  "google-ultra-5x":   { dx: 4,   dy: -12, anchor: "start" },
+  "google-ai-pro":     { dx: -12, dy: 0,   anchor: "end" },
+  "mistral-vibe":      { dx: -12, dy: 0,   anchor: "end" },
+  "chatgpt-pro-10x":   { dx: 6,   dy: -12, anchor: "start" },
+  "chatgpt-pro-20x":   { dx: 10,  dy: 16,  anchor: "start" },
+  "chatgpt-pro-500":   { dx: 6,   dy: 16,  anchor: "middle" },
+  "chatgpt-plus":      { dx: 14,  dy: 0,   anchor: "start" },
+  "opencode-go":       { dx: 0,   dy: -12, anchor: "middle" },
+  "opencode-plus":     { dx: 14,  dy: 10,  anchor: "start" },
+  "opencode-teams":    { dx: -12, dy: 8,   anchor: "end" },
+  "x-ultra":           { dx: 14,  dy: 0,   anchor: "start" },
+  "x-super":           { dx: 4,   dy: -12, anchor: "start" },
+  "x-premium":         { dx: 14,  dy: 0,   anchor: "start" },
+  "x-plus":            { dx: -12, dy: 0,   anchor: "end" },
+  "kimi-pro":          { dx: 14,  dy: 0,   anchor: "start" },
+  "kimi-ultra":        { dx: -10, dy: -14, anchor: "end" },
+  "kimi-max":          { dx: -14, dy: 12,  anchor: "end" },
+  "kimi-plus":         { dx: -12, dy: 0,   anchor: "end" },
+  "zai-glm-coding":    { dx: 14,  dy: 0,   anchor: "start" },
+  "zai-lite":          { dx: 10,  dy: 14,  anchor: "start" },
+  "zai-pro":           { dx: -12, dy: -12, anchor: "end" },
+  "zai-max":           { dx: 14,  dy: -2,  anchor: "start" },
+  "command-code":      { dx: -12, dy: 6,   anchor: "end" },
+  "droid-max":         { dx: 14,  dy: 0,   anchor: "start" },
+  "droid-pro":         { dx: 14,  dy: 12,  anchor: "start" },
+  "devin-pro":         { dx: -12, dy: 0,   anchor: "end" },
+  "ollama":            { dx: 14,  dy: 0,   anchor: "start" },
+  "devin-max":         { dx: 14,  dy: 0,   anchor: "start" },
+  "xiaomi-mimo":       { dx: 4,   dy: 16,  anchor: "start" },
+  "xiaomi-mimo-max":   { dx: 12,  dy: -6,  anchor: "start" },
+  "tencent-lite":      { dx: -4,  dy: 16,  anchor: "middle" },
+  "tencent-std":       { dx: 0,   dy: 16,  anchor: "middle" },
+  "tencent-pro":       { dx: 10,  dy: 14,  anchor: "start" }
+};
+
+const W = 1030, H = 620, M = { l: 66, r: 60, t: 26, b: 56 };
+const PW = W - M.l - M.r, PH = H - M.t - M.b;
+const X0 = 4, X1 = 700, Y0 = 0.8, Y1 = 120;
+const lx = v => M.l + (Math.log10(v) - Math.log10(X0)) / (Math.log10(X1) - Math.log10(X0)) * PW;
+const ly = v => M.t + (1 - (Math.log10(v) - Math.log10(Y0)) / (Math.log10(Y1) - Math.log10(Y0))) * PH;
+
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+async function main() {
+  const [plansRes, metaRes] = await Promise.all([
+    fetch("data/plans.json").then(r => r.json()),
+    fetch("data/meta.json").then(r => r.json()).catch(() => ({}))
+  ]);
+  const data = plansRes, meta = metaRes || {};
+  const vendors = data.vendors, zones = data.zones, plans = data.plans;
+
+  document.getElementById("m-dataDate").textContent = data.dataDate || meta.dataDate || "–";
+  document.getElementById("m-lastRun").textContent = (meta.lastRun || "").replace("T", " ").slice(0, 16) || data.dataDate || "–";
+  document.getElementById("m-count").textContent = plans.length;
+  const um = plans.filter(p => p.zone === "unmeasured").length;
+  if (um) {
+    document.getElementById("unmeasured-hint").textContent =
+      `图上只画有倍数数据的 ${plans.length - um} 个方案；另有 ${um} 个方案（Cursor / Windsurf / Replit / Trae / Qoder / 开源工具）只有价格、无倍数数据，见下方「未测区」。`;
+  }
+  if (data.readingTolerance) {
+    const t = document.getElementById("m-tolerance");
+    if (t) { t.textContent = data.readingTolerance; t.parentElement.style.display = ""; }
+  }
+
+  // 监控状态（有报告才显示）：以「方案」为口径，而不是定价页数量
+  try {
+    const rep = await fetch("data/monitor-report.json").then(r => r.json());
+    const checked = new Set(rep.ok.map(s => s.split("(")[0]));
+    const coveredPlans = plans.filter(p => checked.has(p.vendor)).length;
+    document.getElementById("m-monitor").textContent =
+      `官方页已核对 ${rep.ok.length}/${rep.ok.length + rep.failed.length} 个 · 覆盖 ${coveredPlans}/${plans.length} 个方案 · ${rep.mode} · ${new Date(rep.checkedAt).toLocaleString("zh-CN", { hour12: false })}`;
+    document.getElementById("monitor-chip").style.display = "";
+  } catch { /* 无报告则忽略 */ }
+
+  // ---------- SVG ----------
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("chart");
+  const el = (t, at) => { const n = document.createElementNS(NS, t); for (const k in at) n.setAttribute(k, at[k]); return n; };
+
+  // 分档底色带（未测区不着色）
+  for (const z of zones) {
+    if (z.id === "unmeasured") continue;
+    const y1 = ly(z.max), y2 = ly(z.min);
+    svg.appendChild(el("rect", { x: M.l, y: y1, width: PW, height: y2 - y1, fill: z.color, opacity: 0.07 }));
+    const tl = el("text", { x: M.l + PW - 8, y: y1 + 18, "text-anchor": "end", class: "zone-label", fill: z.color });
+    tl.textContent = z.name + " " + z.range;
+    svg.appendChild(tl);
+  }
+
+  // 坐标轴
+  const xt = [5, 10, 20, 50, 100, 200, 500];
+  const yt = [1, 2, 5, 10, 20, 50, 100];
+  for (const v of xt) {
+    svg.appendChild(el("line", { x1: lx(v), y1: M.t, x2: lx(v), y2: M.t + PH, stroke: "#e5e7eb" }));
+    const t = el("text", { x: lx(v), y: M.t + PH + 20, "text-anchor": "middle", "font-size": 12, fill: "#6b7280" });
+    t.textContent = "$" + v; svg.appendChild(t);
+  }
+  for (const v of yt) {
+    svg.appendChild(el("line", { x1: M.l, y1: ly(v), x2: M.l + PW, y2: ly(v), stroke: "#e5e7eb" }));
+    const t = el("text", { x: M.l - 10, y: ly(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#6b7280" });
+    t.textContent = v + "×"; svg.appendChild(t);
+  }
+  // 轴标题
+  const xt2 = el("text", { x: M.l + PW, y: M.t + PH + 42, "text-anchor": "end", "font-size": 13, fill: "#374151", "font-weight": "bold" });
+  xt2.textContent = "Monthly price →"; svg.appendChild(xt2);
+  const yt2 = el("text", { x: M.l - 8, y: M.t - 8, "text-anchor": "start", "font-size": 13, fill: "#374151", "font-weight": "bold" });
+  yt2.textContent = "↑ API $ per $1"; svg.appendChild(yt2);
+  // 1x 参考线
+  svg.appendChild(el("line", { x1: M.l, y1: ly(1), x2: M.l + PW, y2: ly(1), stroke: "#9ca3af", "stroke-dasharray": "6 5" }));
+  const ref = el("text", { x: M.l + PW - 8, y: ly(1) - 6, "text-anchor": "end", "font-size": 12, fill: "#9ca3af" });
+  ref.textContent = "= API price"; svg.appendChild(ref);
+
+  // 点 + 标签（只画有倍数数据的方案；未测区不进入散点图）
+  const tip = document.getElementById("tip");
+  const measured = plans.filter(p => typeof p.multiple === "number" && p.zone !== "unmeasured");
+  for (const p of measured) {
+    const c = vendors[p.vendor].color;
+    const g = el("g", { class: "pt", "data-id": p.id });
+    const cx = lx(p.price), cy = ly(p.multiple);
+    const circle = el("circle", { cx, cy, r: 7, fill: c, stroke: "#fff", "stroke-width": 2 });
+    g.appendChild(circle);
+    const lb = LABELS[p.id] || { dx: 12, dy: 0, anchor: "start" };
+    const t = el("text", { x: cx + lb.dx, y: cy + lb.dy, "text-anchor": lb.anchor, class: "pt-label", fill: c, "font-weight": "bold" });
+    t.textContent = p.plan;
+    g.appendChild(t);
+    g.addEventListener("mousemove", e => {
+      tip.style.display = "block";
+      tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 300) + "px";
+      tip.style.top = (e.clientY + 14) + "px";
+      tip.innerHTML = `<b>${esc(p.plan)}</b>（${esc(vendors[p.vendor].name)}）<br/>月费：$${p.price} ｜ 性价比：${p.multiple}×<br/>档位：${esc((zones.find(z => z.id === p.zone) || {}).name || "")}<br/>${esc(p.note || "")}`;
+    });
+    g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    g.addEventListener("click", () => {
+      const card = document.getElementById("card-" + p.id);
+      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flash(card); }
+    });
+    svg.appendChild(g);
+  }
+
+  // ---------- 分档明细 ----------
+  const zoneById = Object.fromEntries(zones.map(z => [z.id, z]));
+  const wrap = document.getElementById("zone-sections");
+  for (const z of zones) {
+    if (z.id === "unmeasured") continue;
+    const h2 = document.createElement("h2");
+    h2.innerHTML = `<span style="color:${z.color}">▍</span>${z.name} <small style="color:#6b7280;font-size:13px">${z.range}</small>`;
+    wrap.appendChild(h2);
+    const ps = document.createElement("p"); ps.className = "zone-sub";
+    ps.textContent = z.id === "god" ? "跑满额度时性价比逆天，但都有用量前提" :
+      z.id === "good" ? "稳稳的甜点档，生态合适闭眼入" :
+      z.id === "mid" ? "倍数中游，胜在模型多样或生态绑定" : "接近 API 原价，轻度用户反而最诚实";
+    wrap.appendChild(ps);
+    const grid = document.createElement("div"); grid.className = "cards";
+    for (const p of plans.filter(x => x.zone === z.id)) {
+      const card = document.createElement("div");
+      card.className = "card"; card.id = "card-" + p.id;
+      card.style.setProperty("--vc", vendors[p.vendor].color);
+      card.innerHTML = `
+        <div class="name">${esc(p.plan)}${p.inferredTier ? '<span class="badge inf">档位名推断</span>' : ""}${p.inferredMultiple ? '<span class="badge inf">倍数为推算</span>' : ""}</div>
+        <div class="vendor">${esc(vendors[p.vendor].name)}</div>
+        <div class="nums">
+          <span class="mult">${p.multiple}<small>× API value</small></span>
+          <span class="price">$${p.price}/月</span>
+        </div>
+        <div class="note">${esc(p.note || "—")}</div>`;
+      grid.appendChild(card);
+    }
+    wrap.appendChild(grid);
+  }
+
+  // ---------- 未测区（只收录价格，无倍数） ----------
+  const unmeasured = plans.filter(p => p.zone === "unmeasured");
+  if (unmeasured.length) {
+    const h2 = document.createElement("h2");
+    h2.innerHTML = `<span style="color:#94a3b8">▍</span>未测区 <small style="color:#6b7280;font-size:13px">只有价格，无数倍</small>`;
+    wrap.appendChild(h2);
+    const ps = document.createElement("p");
+    ps.className = "zone-sub";
+    ps.textContent = "多为额度制或 BYOK，无法与「订阅费换多少 API 价值」同口径比较，因此不画进散点图，只列价格。";
+    wrap.appendChild(ps);
+    const grid = document.createElement("div");
+    grid.className = "cards";
+    for (const p of unmeasured) {
+      const card = document.createElement("div");
+      card.className = "card"; card.id = "card-" + p.id;
+      card.style.setProperty("--vc", vendors[p.vendor].color);
+      const priceText = p.currency === "CNY" || p.priceRaw
+        ? (p.priceRaw || `¥${p.price}`)
+        : (p.price === 0 ? "免费" : `$${p.price}/月`);
+      card.innerHTML = `
+        <div class="name">${esc(p.plan)}</div>
+        <div class="vendor">${esc(vendors[p.vendor].name)}</div>
+        <div class="nums">
+          <span class="mult" style="font-size:18px">∞<small> 倍数待测</small></span>
+          <span class="price">${esc(priceText)}</span>
+        </div>
+        <div class="note">${esc(p.note || "—")}</div>`;
+      grid.appendChild(card);
+    }
+    wrap.appendChild(grid);
+  }
+}
+
+function flash(card) {
+  card.classList.add("flash");
+  setTimeout(() => card.classList.remove("flash"), 1800);
+}
+main();
+</script>
+</body>
+</html>

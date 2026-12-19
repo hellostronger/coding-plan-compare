@@ -1,0 +1,191 @@
+[
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "url": "https://www.anthropic.com/pricing",
+    "candidates": [
+      "https://www.anthropic.com/pricing",
+      "https://claude.com/pricing"
+    ]
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI ChatGPT",
+    "url": "https://openai.com/chatgpt/pricing/",
+    "candidates": [
+      "https://openai.com/chatgpt/pricing/",
+      "https://platform.openai.com/docs/pricing",
+      "https://openai.com/api/pricing/",
+      "https://chatgpt.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "google",
+    "name": "Google AI plans",
+    "url": "https://one.google.com/about/plans",
+    "candidates": [
+      "https://one.google.com/about/plans",
+      "https://one.google.com/about/ai-plans",
+      "https://gemini.google/subscriptions/"
+    ]
+  },
+  {
+    "id": "kimi",
+    "name": "Kimi / Moonshot API",
+    "url": "https://platform.moonshot.cn/docs/pricing/chat",
+    "candidates": [
+      "https://platform.moonshot.cn/docs/pricing/chat",
+      "https://platform.moonshot.ai/docs/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "zai",
+    "name": "Z.ai",
+    "url": "https://z.ai/model-api",
+    "candidates": [
+      "https://z.ai/model-api",
+      "https://bigmodel.cn/pricing",
+      "https://open.bigmodel.cn/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral",
+    "url": "https://mistral.ai/pricing",
+    "candidates": [
+      "https://mistral.ai/pricing",
+      "https://mistral.ai/products/le-chat"
+    ]
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "url": "https://opencode.ai/pricing",
+    "candidates": [
+      "https://opencode.ai/pricing",
+      "https://opencode.ai/docs/zen"
+    ]
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "url": "https://ollama.com/pricing",
+    "candidates": [
+      "https://ollama.com/pricing"
+    ]
+  },
+  {
+    "id": "devin",
+    "name": "Devin (Cognition)",
+    "url": "https://devin.ai/pricing",
+    "candidates": [
+      "https://devin.ai/pricing",
+      "https://cognition.ai/pricing",
+      "https://app.devin.ai/pricing"
+    ]
+  },
+  {
+    "id": "x",
+    "name": "xAI / Grok",
+    "url": "https://x.ai/api",
+    "candidates": [
+      "https://x.ai/api",
+      "https://docs.x.ai/docs/models",
+      "https://x.ai/grok"
+    ]
+  },
+  {
+    "id": "tencent",
+    "name": "腾讯混元 API",
+    "url": "https://cloud.tencent.com/product/hunyuan",
+    "candidates": [
+      "https://cloud.tencent.com/product/hunyuan",
+      "https://cloud.tencent.com/document/product/1729/97731"
+    ],
+    "render": true
+  },
+  {
+    "id": "droid",
+    "name": "Droid (Factory)",
+    "url": "https://factory.ai/pricing",
+    "candidates": [
+      "https://factory.ai/pricing",
+      "https://app.factory.ai/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "command",
+    "name": "Command Code",
+    "url": "https://commandcode.ai/pricing",
+    "candidates": [
+      "https://commandcode.ai/pricing",
+      "https://www.commandcode.ai/"
+    ],
+    "render": true
+  },
+  {
+    "id": "xiaomi",
+    "name": "Xiaomi MiMo",
+    "url": "https://platform.mimo.xiaomi.com/",
+    "candidates": [
+      "https://platform.mimo.xiaomi.com/",
+      "https://mimo.xiaomi.com/"
+    ],
+    "render": true
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "url": "https://cursor.com/pricing",
+    "candidates": [
+      "https://cursor.com/pricing",
+      "https://www.cursor.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "replit",
+    "name": "Replit",
+    "url": "https://replit.com/pricing",
+    "candidates": [
+      "https://replit.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "trae",
+    "name": "Trae",
+    "url": "https://www.trae.ai/pricing",
+    "candidates": [
+      "https://www.trae.ai/pricing",
+      "https://www.trae.com.cn/pricing",
+      "https://trae.ai/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "qoder",
+    "name": "Qoder CN / 通义灵码",
+    "url": "https://lingma.aliyun.com/pricing",
+    "candidates": [
+      "https://lingma.aliyun.com/pricing",
+      "https://lingma.aliyun.com/lingma/pricing",
+      "https://qoder.com/pricing"
+    ],
+    "render": true
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf / Devin Desktop",
+    "url": "https://windsurf.com/pricing",
+    "candidates": [
+      "https://windsurf.com/pricing",
+      "https://devin.ai/pricing"
+    ],
+    "render": true
+  }
+]

@@ -1,0 +1,4 @@
+node_modules/
+*.log
+data/page-hashes.json
+data/PRICE_ALERT.md
