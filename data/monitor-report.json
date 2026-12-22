@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-21T06:04:54.954Z",
+  "checkedAt": "2026-12-22T06:57:33.520Z",
   "mode": "regex",
   "ok": [
     "anthropic(regex:33)",
     "openai(regex:6)",
     "google(regex:3)",
-    "kimi(regex:15)",
+    "kimi(regex:18)",
     "zai(regex:7)",
     "mistral(regex:5)",
     "opencode(regex:14)",
