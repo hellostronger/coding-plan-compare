@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2027-01-02T06:57:38.782Z",
+  "mode": "regex",
+  "ok": [
+    "anthropic(regex:33)",
+    "openai(regex:6)",
+    "google(regex:3)",
+    "kimi(regex:18)",
+    "zai(regex:7)",
+    "mistral(regex:6)",
+    "opencode(regex:14)",
+    "ollama(regex:65)",
+    "devin(regex:4)",
+    "x(regex:9)",
+    "tencent(regex:42)",
+    "droid(regex:8)",
+    "command(regex:18)",
+    "cursor(regex:5)",
+    "replit(regex:9)",
+    "windsurf(regex:4)"
+  ],
+  "failed": [
+    "xiaomi: 页面未渲染出金额（可能需 JS 或登录）",
+    "trae: 页面未渲染出金额（可能需 JS 或登录）",
+    "qoder: 页面未渲染出金额（可能需 JS 或登录）"
+  ],
+  "alerts": 0
+}
